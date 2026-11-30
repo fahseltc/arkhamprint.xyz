@@ -343,9 +343,9 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    redis (5.4.1)
-      redis-client (>= 0.22.0)
-    redis-client (0.25.3)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
+    redis-client (0.31.0)
       connection_pool
     regexp_parser (2.11.3)
     reline (0.7.0)
@@ -488,7 +488,7 @@ DEPENDENCIES
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.4)
-  redis (~> 5.4)
+  redis (~> 6.1)
   rspec-rails (~> 8.1.0)
   rubocop-rails-omakase
   selenium-webdriver
