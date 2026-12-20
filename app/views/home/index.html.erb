@@ -271,11 +271,32 @@
             const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
             gtag("event", "deck_pdf_completed", { "pdf_job_id": pdfJobId, "duration_seconds": elapsedSec });
             const downloadUrl = data.file_url.startsWith("http") ? data.file_url : `/pdf_jobs/${pdfJobId}/download`;
-            window.open(downloadUrl, "_blank");
-            modalContent.html(`<div class="modal-body text-center">Download ready!</div>`);
             modalInstance._config.backdrop = true;
             modalInstance._config.keyboard = true;
-            setTimeout(() => modalInstance.hide(), 2000);
+            // window.open runs long after the user's click here, so browsers
+            // (notably Firefox) may treat it as an unrequested popup and block
+            // it, in which case it returns null. Always offer a real link: a
+            // click on it is a user gesture and is never blocked.
+            const popup = window.open(downloadUrl, "_blank");
+            const blocked = !popup || popup.closed || typeof popup.closed === "undefined";
+            const link = $("<a>", {
+              href: downloadUrl, target: "_blank", rel: "noopener",
+              class: "btn btn-primary btn-lg mt-2", text: "Download PDF"
+            });
+            const body = $("<div>", { class: "modal-body text-center" });
+            if (blocked) {
+              body.append($("<p>", { class: "mb-1", text: "Your PDF is ready!" }))
+                  .append($("<p>", { class: "small text-muted", text: "Your browser blocked it from opening automatically. Click below to download it." }))
+                  .append(link);
+              link.on("click", () => setTimeout(() => modalInstance.hide(), 500));
+              gtag("event", "deck_pdf_popup_blocked", { "pdf_job_id": pdfJobId });
+            } else {
+              body.append($("<p>", { class: "mb-1", text: "Download ready! It opened in a new tab." }))
+                  .append($("<p>", { class: "small text-muted mb-0", text: "Didn't see it?" }))
+                  .append(link.removeClass("btn-lg"));
+              setTimeout(() => modalInstance.hide(), 6000);
+            }
+            modalContent.empty().append(body);
           } else if (data.status === "failed") {
             modalInstance._config.backdrop = true;
             modalInstance._config.keyboard = true;
