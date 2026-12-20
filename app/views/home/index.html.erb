@@ -330,7 +330,9 @@
           } else if (data.status === "failed") {
             modalInstance._config.backdrop = true;
             modalInstance._config.keyboard = true;
-            modalContent.html(`<div class="modal-body text-center text-danger">Failed: ${data.error_message}</div>`);
+            // .text(), not an HTML template: error messages can echo user
+            // input (e.g. invalid card IDs), which must never be parsed as HTML.
+            modalContent.empty().append($("<div>", { class: "modal-body text-center text-danger" }).text(`Failed: ${data.error_message}`));
             gtag("event", "deck_pdf_failed", { ...analytics, "pdf_job_id": pdfJobId, "error_message": data.error_message });
           } else if (data.status === "cancelled") {
             modalInstance._config.backdrop = true;

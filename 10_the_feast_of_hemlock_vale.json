@@ -578,7 +578,8 @@
           "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10510ab"
         },
         {
           "id": "10510b",
@@ -592,7 +593,8 @@
           "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10511ab"
         },
         {
           "id": "10511b",

@@ -130,7 +130,19 @@ namespace :arkham do
           "faction_code" => card["faction_code"],
           "quantity" => card["quantity"] || 1
         }
-        entry["back_id"] = linked_back if linked_back
+        if linked_back
+          entry["back_id"] = linked_back
+        elsif has_back && card["backimagesrc"].present?
+          # Double-sided cards whose code ends in "a" usually have their back
+          # at <id-without-a>b, which is what GeneratePdfFromScenarioJob
+          # assumes. Some don't: act 03322a's back is 03322ab, and for e.g.
+          # 03047a the guessed 03047b is a DIFFERENT real card (the other
+          # version), so the wrong card would print silently. ArkhamDB's
+          # backimagesrc names the real back; record it when the guess is wrong.
+          real_back = File.basename(card["backimagesrc"], ".*")
+          default_back = "#{card['code'].delete_suffix('a')}b"
+          entry["back_id"] = real_back if real_back != default_back
+        end
         entry
       end
     end

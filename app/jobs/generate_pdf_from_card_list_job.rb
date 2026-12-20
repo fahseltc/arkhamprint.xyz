@@ -1,7 +1,39 @@
 class GeneratePdfFromCardListJob < GeneratePdfBaseJob
+  # An ArkhamDB card code: 5 digits plus an optional letter suffix
+  # (01024, 03322a, 03322ab).
+  CARD_CODE = /\A\d{5}[a-z]{0,2}\z/
+  # A link to a single card's page, e.g. https://arkhamdb.com/card/01024
+  # (also es./fr./de. etc.); the code is pulled out of it.
+  CARD_URL = %r{\Ahttps?://(?:[a-z]{2}\.)?arkhamdb\.com/card/(\d{5}[a-z]{0,2})\b}i
+
   def parse_params
-    @card_ids = Array(@pdf_params["card_ids"]).map(&:to_s) if @pdf_params["card_ids"].present?
-    raise ArgumentError, "card_ids must be present" unless @card_ids.present?
+    entries = Array(@pdf_params["card_ids"]).map { |e| e.to_s.strip }.reject(&:empty?)
+    raise ArgumentError, "card_ids must be present" if entries.empty?
+
+    @card_ids, invalid = normalize_card_ids(entries)
+    return if invalid.empty?
+
+    # Fail before any image downloads, with a message the user can act on
+    # (it's shown in the "Failed:" dialog). Users have pasted collector
+    # numbers (184, 185, ...) and set/cycle page links, which can't work here.
+    shown = invalid.first(8).map { |e| e.length > 40 ? "#{e[0, 40]}..." : e }
+    more  = invalid.size > shown.size ? " (and #{invalid.size - shown.size} more)" : ""
+    raise ArgumentError,
+          "These aren't ArkhamDB card IDs: #{shown.join(', ')}#{more}. " \
+          "Use 5-digit card IDs like 01024, or card links like https://arkhamdb.com/card/01024. " \
+          "Whole sets and cycles can't be printed from this tab."
+  end
+
+  # Returns [codes, invalid_entries]. Card links become their code; codes are
+  # lowercased.
+  def normalize_card_ids(entries)
+    codes, invalid = [], []
+    entries.each do |entry|
+      code = entry[CARD_URL, 1] || entry
+      code = code.downcase
+      code.match?(CARD_CODE) ? codes << code : invalid << entry
+    end
+    [ codes, invalid ]
   end
 
   def generate_pdf_bin

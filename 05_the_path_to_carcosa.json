@@ -216,7 +216,8 @@
           "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "03047ab"
         },
         {
           "id": "03047b",
@@ -1296,7 +1297,8 @@
           "has_back": true,
           "type_code": "agenda",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "03276ab"
         },
         {
           "id": "03276b",
@@ -1324,7 +1326,8 @@
           "has_back": true,
           "type_code": "agenda",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "03279ab"
         },
         {
           "id": "03279b",
@@ -1553,14 +1556,16 @@
           "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "03322ab"
         },
         {
           "id": "03323a",
           "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "03323ab"
         },
         {
           "id": "03324",
