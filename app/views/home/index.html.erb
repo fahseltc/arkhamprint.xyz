@@ -5,7 +5,7 @@
         <div class="card-body mb-3">
           <h2 class="card-title text-center mb-4">ArkhamPrint.XYZ</h2>
           <p class="card-text text-center mb-3">
-            ArkhamPrint.XYZ helps players print proxy decks at home and uses <%= link_to "ArkhamDB", "https://arkhamdb.com", target: :_blank %> for card images.
+            ArkhamPrint.XYZ helps players print proxy decks at home <% if card_images_from_arkhamdb? %>and uses <%= link_to "ArkhamDB", "https://arkhamdb.com", target: :_blank %> for card images.<% else %>and uses <%= link_to "ArkhamDB", "https://arkhamdb.com", target: :_blank %> for decks and card data and <%= card_image_source_link %> for card images.<% end %>
           </p>
 
           <!-- Tabs -->

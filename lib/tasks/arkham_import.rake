@@ -109,17 +109,29 @@ namespace :arkham do
       front_cards = cards.select { |c| encounter_factions.include?(c["faction_code"]) && c["encounter_code"] }.reject { |c| c["hidden"] }
 
       front_cards.map do |card|
-        has_back = card["double_sided"] == true ||
+        # "Linked" cards: ArkhamDB now models a card whose reverse is another
+        # card (e.g. act 05055 with location 05055b on its back) as the
+        # visible card carrying linked_to_code -> the hidden reverse. The pack
+        # API omits the hidden card and no longer sends back_link, so the
+        # checks below never fire for these; linked_to_code is the only
+        # signal. The reverse doesn't always follow the <id>b naming (05085b
+        # -> 05085, 03182b -> 03182a, 82018 -> 82017b), so record it
+        # explicitly as back_id for GeneratePdfFromScenarioJob.
+        linked_back = card["linked_to_code"].presence
+        has_back = linked_back.present? ||
+          card["double_sided"] == true ||
           card.key?("back_text") ||
           hidden_codes.include?(card["back_link"]) ||
           backward_targets.include?(card["code"])
-        {
+        entry = {
           "id" => card["code"],
           "has_back" => has_back,
           "type_code" => card["type_code"],
           "faction_code" => card["faction_code"],
           "quantity" => card["quantity"] || 1
         }
+        entry["back_id"] = linked_back if linked_back
+        entry
       end
     end
 

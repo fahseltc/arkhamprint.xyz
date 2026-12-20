@@ -25,8 +25,9 @@ exposed as a tab in the UI:
 ## Print options (shared across all three tabs)
 
 - **Print card backs** — produces a duplex front/back layout so a printshop can
-  print both sides. When off, only fronts print (except the investigator card,
-  whose reverse is real content and always prints).
+  print both sides. When off, fronts print, plus any reverse that is real
+  content (investigators, double-sided acts/agendas, linked encounter cards),
+  each as its own card next to its front. Generic card backs are skipped.
 - **Card spacing** — a 2mm gap between cards so cutting can't slice into a
   neighbor. Can be turned off for edge-to-edge printing.
 - **Duplex mode** — `none`, `long_edge`, or `short_edge`, controlling how the

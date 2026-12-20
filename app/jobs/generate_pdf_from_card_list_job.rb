@@ -17,7 +17,11 @@ class GeneratePdfFromCardListJob < GeneratePdfBaseJob
         report_progress(idx)
       end
     else
-      @pdf_job.update!(max_progress: total_images, current_progress: 0)
+      # Backs off: double-sided cards still print their reverse, as its own
+      # card right after the front (see fronts_with_real_backs).
+      records = build_records_with_backs(cards_hash, cards_hash.values.sum)
+      cards_hash = fronts_with_real_backs(records)
+      @pdf_job.update!(max_progress: cards_hash.values.sum, current_progress: 0)
       PdfHelper.generate(cards_hash, "LETTER", gap: @gap, bleed: @bleed, cut_marks: @cut_marks, job_id: @pdf_job.id) do |idx|
         report_progress(idx)
       end

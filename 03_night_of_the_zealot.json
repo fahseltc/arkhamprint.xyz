@@ -336,10 +336,11 @@
         },
         {
           "id": "01121a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "agenda",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "01121b"
         },
         {
           "id": "01122",

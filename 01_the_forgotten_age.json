@@ -466,17 +466,19 @@
         },
         {
           "id": "04117a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04117b"
         },
         {
           "id": "04118a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04118b"
         },
         {
           "id": "04119",
@@ -501,10 +503,11 @@
         },
         {
           "id": "04122",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04122b"
         },
         {
           "id": "04123",
@@ -522,17 +525,19 @@
         },
         {
           "id": "04125a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04125b"
         },
         {
           "id": "04126a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04126b"
         },
         {
           "id": "04127",
@@ -543,10 +548,11 @@
         },
         {
           "id": "04128a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04128b"
         },
         {
           "id": "04129",
@@ -557,10 +563,11 @@
         },
         {
           "id": "04130a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04130b"
         },
         {
           "id": "04131",
@@ -578,17 +585,19 @@
         },
         {
           "id": "04133a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04133b"
         },
         {
           "id": "04134a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04134b"
         },
         {
           "id": "04135",
@@ -606,10 +615,11 @@
         },
         {
           "id": "04137a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04137b"
         },
         {
           "id": "04138",
@@ -922,10 +932,11 @@
         },
         {
           "id": "04206",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04206b"
         },
         {
           "id": "04207",
@@ -943,10 +954,11 @@
         },
         {
           "id": "04209",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04209b"
         },
         {
           "id": "04210",
@@ -1557,17 +1569,19 @@
         },
         {
           "id": "04325b",
-          "has_back": false,
+          "has_back": true,
           "type_code": "story",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04325"
         },
         {
           "id": "04326b",
-          "has_back": false,
+          "has_back": true,
           "type_code": "story",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "04326"
         },
         {
           "id": "04327",

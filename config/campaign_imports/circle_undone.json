@@ -3,12 +3,58 @@
   "output_file": "02_the_circle_undone.json",
   "release_order": 5,
   "scenarios": [
-    { "pack_code": "tcu", "title": "Non-Scenario Encounters", "label": "Non Scenario Encounter Decks" },
-    { "pack_code": "tsn", "title": "The Secret Name", "label": "1. The Secret Name" },
-    { "pack_code": "wos", "title": "The Wages of Sin", "label": "2. The Wages of Sin" },
-    { "pack_code": "fgg", "title": "For the Greater Good", "label": "3. For the Greater Good" },
-    { "pack_code": "uad", "title": "Union and Disillusion", "label": "4. Union and Disillusion" },
-    { "pack_code": "icc", "title": "In the Clutches of Chaos", "label": "5. In the Clutches of Chaos" },
-    { "pack_code": "bbt", "title": "Before the Black Throne", "label": "6. Before the Black Throne" }
+    {
+      "pack_code": "tcu",
+      "title": "Non-Scenario Encounters",
+      "label": "Non Scenario Encounter Decks"
+    },
+    {
+      "pack_code": "tcu",
+      "title": "Disappearance at the Twilight Estate",
+      "label": "Prologue. Disappearance at the Twilight Estate",
+      "scenario_card_name": "Disappearance at the Twilight Estate"
+    },
+    {
+      "pack_code": "tcu",
+      "title": "The Witching Hour",
+      "label": "1. The Witching Hour",
+      "scenario_card_name": "The Witching Hour"
+    },
+    {
+      "pack_code": "tcu",
+      "title": "At Death's Doorstep",
+      "label": "2. At Death's Doorstep",
+      "scenario_card_name": "At Death's Doorstep"
+    },
+    {
+      "pack_code": "tsn",
+      "title": "The Secret Name",
+      "label": "3. The Secret Name"
+    },
+    {
+      "pack_code": "wos",
+      "title": "The Wages of Sin",
+      "label": "4. The Wages of Sin"
+    },
+    {
+      "pack_code": "fgg",
+      "title": "For the Greater Good",
+      "label": "5. For the Greater Good"
+    },
+    {
+      "pack_code": "uad",
+      "title": "Union and Disillusion",
+      "label": "6. Union and Disillusion"
+    },
+    {
+      "pack_code": "icc",
+      "title": "In the Clutches of Chaos",
+      "label": "7. In the Clutches of Chaos"
+    },
+    {
+      "pack_code": "bbt",
+      "title": "Before the Black Throne",
+      "label": "8. Before the Black Throne"
+    }
   ]
 }

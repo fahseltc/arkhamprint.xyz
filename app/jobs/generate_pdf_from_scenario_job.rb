@@ -28,8 +28,10 @@ class GeneratePdfFromScenarioJob < GeneratePdfBaseJob
         report_progress(idx)
       end
     else
-      front_counts = Hash.new(0)
-      records.each { |r| front_counts[r[:front_url]] += r[:quantity] }
+      # Backs off: real backs (acts/agendas, linked locations, ...) still
+      # print, as their own cards right after their fronts.
+      front_counts = fronts_with_real_backs(records)
+      @pdf_job.update!(max_progress: front_counts.values.sum)
       PdfHelper.generate(front_counts, "LETTER", gap: @gap, bleed: @bleed, cut_marks: @cut_marks, job_id: @pdf_job.id) do |idx|
         report_progress(idx)
       end
@@ -44,7 +46,10 @@ class GeneratePdfFromScenarioJob < GeneratePdfBaseJob
 
       front_url = ArkhamDbHelper.get_card_image_url(original_id)
       back_url = if card_info["has_back"]
-        ArkhamDbHelper.get_card_image_url("#{base_id}b")
+        # back_id is set for "linked" cards, whose reverse is a separate
+        # ArkhamDB card that doesn't follow the <id>b naming (e.g. 05085b's
+        # back is 05085, and 82018-82021 all share 82017b). See arkham_import.
+        ArkhamDbHelper.get_card_image_url(card_info["back_id"].presence || "#{base_id}b")
       else
         CardBackHelper.path_for(card_info["faction_code"])
       end

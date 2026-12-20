@@ -111,17 +111,19 @@
         },
         {
           "id": "10690a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10690b"
         },
         {
           "id": "10691a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10691b"
         },
         {
           "id": "10692",
@@ -132,66 +134,75 @@
         },
         {
           "id": "10693",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10693b"
         },
         {
           "id": "10694",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10694b"
         },
         {
           "id": "10695",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10695b"
         },
         {
           "id": "10696",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10696b"
         },
         {
           "id": "10697",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10697b"
         },
         {
           "id": "10698",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10698b"
         },
         {
           "id": "10699",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10699b"
         },
         {
           "id": "10700",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10700b"
         },
         {
           "id": "10701",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10701b"
         },
         {
           "id": "10702",
@@ -216,59 +227,67 @@
         },
         {
           "id": "10705a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10705b"
         },
         {
           "id": "10706a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10706b"
         },
         {
           "id": "10707a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10707b"
         },
         {
           "id": "10708a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10708b"
         },
         {
           "id": "10709a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10709b"
         },
         {
           "id": "10710a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10710b"
         },
         {
           "id": "10711a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10711b"
         },
         {
           "id": "10712a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10712b"
         },
         {
           "id": "10713",
@@ -672,10 +691,11 @@
         },
         {
           "id": "10524",
-          "has_back": false,
+          "has_back": true,
           "type_code": "story",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10524b"
         },
         {
           "id": "10525",
@@ -728,87 +748,99 @@
         },
         {
           "id": "10532",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10532b"
         },
         {
           "id": "10533",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10533b"
         },
         {
           "id": "10534",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10534b"
         },
         {
           "id": "10535",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10535b"
         },
         {
           "id": "10536",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10536b"
         },
         {
           "id": "10537",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10537b"
         },
         {
           "id": "10538",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10538b"
         },
         {
           "id": "10539",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10539b"
         },
         {
           "id": "10540",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10540b"
         },
         {
           "id": "10541",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10541b"
         },
         {
           "id": "10542",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10542b"
         },
         {
           "id": "10543",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10543b"
         },
         {
           "id": "10544",
@@ -1093,17 +1125,19 @@
         },
         {
           "id": "10583a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10583b"
         },
         {
           "id": "10584a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 2
+          "quantity": 2,
+          "back_id": "10584b"
         },
         {
           "id": "10585",
@@ -1167,52 +1201,59 @@
         },
         {
           "id": "10593a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 2
+          "quantity": 2,
+          "back_id": "10593b"
         },
         {
           "id": "10594a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10594b"
         },
         {
           "id": "10595a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 2
+          "quantity": 2,
+          "back_id": "10595b"
         },
         {
           "id": "10596a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 2
+          "quantity": 2,
+          "back_id": "10596b"
         },
         {
           "id": "10597a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10597b"
         },
         {
           "id": "10598a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10598b"
         },
         {
           "id": "10599a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10599b"
         },
         {
           "id": "10600",
@@ -1269,10 +1310,11 @@
         },
         {
           "id": "10607a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "act",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10607b"
         },
         {
           "id": "10608",
@@ -1290,17 +1332,19 @@
         },
         {
           "id": "10610a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10610b"
         },
         {
           "id": "10611a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10611b"
         },
         {
           "id": "10612",
@@ -1697,38 +1741,43 @@
         },
         {
           "id": "10661",
-          "has_back": false,
+          "has_back": true,
           "type_code": "investigator",
           "faction_code": "neutral",
-          "quantity": 4
+          "quantity": 4,
+          "back_id": "10661b"
         },
         {
           "id": "10662a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10662b"
         },
         {
           "id": "10663a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10663b"
         },
         {
           "id": "10664a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10664b"
         },
         {
           "id": "10665a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10665b"
         },
         {
           "id": "10666",
@@ -1760,10 +1809,11 @@
         },
         {
           "id": "10670",
-          "has_back": false,
+          "has_back": true,
           "type_code": "location",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "10670b"
         },
         {
           "id": "10671",

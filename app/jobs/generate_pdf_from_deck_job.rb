@@ -20,10 +20,12 @@ class GeneratePdfFromDeckJob < GeneratePdfBaseJob
         report_progress(idx)
       end
     else
-      # Front-only print. The investigator card is double-sided and its reverse
-      # is real card content (stats/setup), not a decorative back — so include
-      # it as its own front-facing card even though backs are off.
-      cards_hash = add_investigator_back_as_front(cards_hash)
+      # Front-only print. Any card whose reverse is real content (the
+      # investigator's stats/setup side, double-sided story assets, ...) still
+      # prints that reverse as its own card right after the front; generic
+      # player card backs are skipped. See fronts_with_real_backs.
+      records = build_records_with_backs(cards_hash, cards_hash.values.sum)
+      cards_hash = fronts_with_real_backs(records)
       total_images = cards_hash.values.sum
       Rails.logger.info("Starting PDF job=#{@pdf_job.short_id} type=#{self.class.name} cards=#{total_images} duplex=false")
       @pdf_job.update!(max_progress: total_images, current_progress: 0)
@@ -48,36 +50,5 @@ class GeneratePdfFromDeckJob < GeneratePdfBaseJob
     cards = deck_cards.transform_keys { |card_id| ArkhamDbHelper.get_card_image_url(card_id) }
     Rails.logger.info(cards)
     cards
-  end
-
-  # Inserts the investigator's back-side image as a standalone front card,
-  # positioned immediately after the investigator's front so the two halves of
-  # the sheet print next to each other. This lets the reverse of the
-  # investigator sheet still print when card backs are off. No-op if there's no
-  # investigator or it has no distinct back.
-  def add_investigator_back_as_front(cards_hash)
-    return cards_hash unless @investigator_code
-
-    meta = ArkhamDbHelper.get_card_back_info(@investigator_code)
-    return cards_hash unless meta[:double_sided] && meta[:back_image_url]
-
-    front_url = ArkhamDbHelper.get_card_image_url(@investigator_code)
-    back_url  = meta[:back_image_url]
-
-    # Rebuild the hash so back_url sits directly after front_url, preserving the
-    # order of every other card. (Ruby hashes keep insertion order.)
-    rebuilt = {}
-    cards_hash.each do |url, qty|
-      rebuilt[url] = qty
-      if url == front_url
-        rebuilt[back_url] = (rebuilt[back_url] || 0) + 1
-      end
-    end
-    # If the investigator front wasn't in the deck for some reason, fall back to
-    # appending the back so it still prints.
-    rebuilt[back_url] = (rebuilt[back_url] || 0) + 1 unless rebuilt.key?(back_url)
-
-    Rails.logger.info("Inserted investigator back after front: #{back_url}")
-    rebuilt
   end
 end

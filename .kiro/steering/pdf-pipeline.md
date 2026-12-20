@@ -151,13 +151,17 @@ checked BEFORE writing progress, because `@pdf_job` is a stale in-memory
 snapshot and `save!` writes the whole record — writing first would clobber a
 freshly-set "cancelled" back to "pending".
 
-## Investigator card special case
+## Real backs when card backs are OFF
 
-The investigator card is double-sided and its reverse is real content, not a
-decorative back. It's always included. With backs OFF, the deck job explicitly
-adds the investigator's back image as its own front-facing card
-(`add_investigator_back_as_front`). Do not add a separate `#{code}b` entry when
-building the card list — that would double-print the back in duplex mode.
+Some cards' reverse is real content, not a decorative back: the investigator
+card, double-sided acts/agendas/story assets, and "linked" encounter cards
+whose back is another card (`back_id` in the campaign JSON). With backs OFF,
+every job (deck, card list, scenario) still prints those reverses, each as its
+own card directly after its front, via `GeneratePdfBaseJob#fronts_with_real_backs`.
+A back counts as real when its URL is http(s); generic faction/encounter backs
+are local `CardBackHelper` paths and are skipped. Do not add a separate
+`#{code}b` entry when building the card list — that would double-print the
+back in duplex mode.
 
 ## Rules of thumb when changing this subsystem
 

@@ -90,6 +90,25 @@ class GeneratePdfBaseJob < ApplicationJob
     end
   end
 
+  # For front-only printing (card backs OFF): turns [{ front_url:, back_url:,
+  # quantity: }] records into the { image_url => quantity } hash
+  # PdfHelper.generate takes, adding every REAL back (investigator reverse,
+  # double-sided acts/agendas, linked locations/enemies, ...) as its own card
+  # directly after its front, so content on a card's reverse is never lost.
+  # Generic card backs are local asset paths (CardBackHelper), not http URLs,
+  # and are skipped. Each copy of a card needs its own back, so a back's count
+  # is its front's quantity (summed when several fronts share one back).
+  def fronts_with_real_backs(records)
+    records.each_with_object({}) do |r, out|
+      out[r[:front_url]] = (out[r[:front_url]] || 0) + r[:quantity]
+      out[r[:back_url]] = (out[r[:back_url]] || 0) + r[:quantity] if real_back?(r[:back_url])
+    end
+  end
+
+  def real_back?(url)
+    url.to_s.start_with?("http")
+  end
+
   # Persists the finished PDF via PdfStorage (S3 in production, local disk in
   # dev without AWS) and marks the job completed. Returns the stored file_url.
   def store_pdf(pdf_tmp)

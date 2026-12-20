@@ -329,10 +329,11 @@
         },
         {
           "id": "07062a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "story",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07062b"
         },
         {
           "id": "07063",
@@ -701,17 +702,19 @@
         },
         {
           "id": "07164",
-          "has_back": false,
+          "has_back": true,
           "type_code": "agenda",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07164b"
         },
         {
           "id": "07165",
-          "has_back": false,
+          "has_back": true,
           "type_code": "agenda",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07165b"
         },
         {
           "id": "07166",
@@ -915,10 +918,11 @@
         },
         {
           "id": "07199",
-          "has_back": false,
+          "has_back": true,
           "type_code": "agenda",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07199b"
         },
         {
           "id": "07200",
@@ -1055,17 +1059,19 @@
         },
         {
           "id": "07211a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07211b"
         },
         {
           "id": "07212a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07212b"
         },
         {
           "id": "07213",
@@ -1269,10 +1275,11 @@
         },
         {
           "id": "07252",
-          "has_back": false,
+          "has_back": true,
           "type_code": "story",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07252b"
         },
         {
           "id": "07253",
@@ -1462,10 +1469,11 @@
         },
         {
           "id": "07292b",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07292a"
         },
         {
           "id": "07293",
@@ -1518,10 +1526,11 @@
         },
         {
           "id": "07300b",
-          "has_back": false,
+          "has_back": true,
           "type_code": "asset",
           "faction_code": "neutral",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07300"
         }
       ]
     },
@@ -1662,17 +1671,19 @@
         },
         {
           "id": "07330a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07330b"
         },
         {
           "id": "07331a",
-          "has_back": false,
+          "has_back": true,
           "type_code": "enemy",
           "faction_code": "mythos",
-          "quantity": 1
+          "quantity": 1,
+          "back_id": "07331b"
         },
         {
           "id": "07332",
