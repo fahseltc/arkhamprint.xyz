@@ -1,0 +1,907 @@
+{
+  "generated_at": "2026-12-20T02:10:14Z",
+  "decks": {
+    "66539": {
+      "id": 66539,
+      "name": "« Ashcan » el Mariachi de la Muerte",
+      "investigator_code": "02005",
+      "investigator_name": "\"Ashcan\" Pete",
+      "slots": {
+        "01000": 1,
+        "01523": 2,
+        "01538": 2,
+        "01552": 2,
+        "03038": 2,
+        "03039": 2,
+        "60118": 1,
+        "60119": 2,
+        "60165": 1,
+        "60510": 1,
+        "60519": 2,
+        "60555": 1,
+        "60557": 1,
+        "60561": 2,
+        "60562": 1,
+        "60563": 1,
+        "60564": 2,
+        "60565": 2,
+        "60566": 1,
+        "60568": 2,
+        "90047": 1,
+        "90048": 1
+      }
+    },
+    "65353": {
+      "id": 65353,
+      "name": "수수께끼의 마리 램부",
+      "investigator_code": "05006",
+      "investigator_name": "Marie Lambeau",
+      "slots": {
+        "01000": 1,
+        "01070": 1,
+        "02158": 1,
+        "02232": 2,
+        "03231": 2,
+        "03270": 2,
+        "03271": 2,
+        "04311": 1,
+        "04313": 2,
+        "05018": 1,
+        "05019": 1,
+        "05035": 1,
+        "05313": 1,
+        "06027": 2,
+        "06325": 2,
+        "08064": 2,
+        "08066": 2,
+        "08067": 1,
+        "09094": 1,
+        "10132": 1,
+        "52007": 1,
+        "53008": 2,
+        "53011": 2,
+        "60424": 2
+      }
+    },
+    "48985": {
+      "id": 48985,
+      "name": "Hands of God || Blessing Cho Archetype Primer",
+      "investigator_code": "60101",
+      "investigator_name": "Nathaniel Cho",
+      "slots": {
+        "01000": 1,
+        "01025": 2,
+        "04265": 1,
+        "06111": 2,
+        "07153": 2,
+        "07190": 1,
+        "07272": 2,
+        "08020": 1,
+        "10019": 2,
+        "10023": 1,
+        "53011": 2,
+        "60102": 1,
+        "60103": 1,
+        "60105": 2,
+        "60111": 2,
+        "60112": 2,
+        "60114": 1,
+        "60115": 2,
+        "60116": 2,
+        "60117": 2,
+        "60118": 1
+      }
+    },
+    "60253": {
+      "id": 60253,
+      "name": "Hex Libris Invisus",
+      "investigator_code": "06002",
+      "investigator_name": "Mandy Thompson",
+      "slots": {
+        "01000": 1,
+        "01039": 2,
+        "01088": 2,
+        "01090": 2,
+        "02022": 2,
+        "02107": 2,
+        "03039": 2,
+        "03231": 2,
+        "04024": 2,
+        "04152": 2,
+        "04153": 2,
+        "04200": 2,
+        "04201": 2,
+        "04272": 1,
+        "05026": 2,
+        "05027": 1,
+        "05110": 2,
+        "05153": 2,
+        "06008": 2,
+        "06009": 1,
+        "06023": 3,
+        "06034": 3,
+        "07022": 2,
+        "07037": 2,
+        "07111": 2,
+        "07113": 1,
+        "08125": 1,
+        "10046": 2,
+        "60209": 2,
+        "60214": 2
+      }
+    },
+    "64289": {
+      "id": 64289,
+      "name": "Guardian Staples",
+      "investigator_code": "03001",
+      "investigator_name": "Mark Harrigan",
+      "slots": {
+        "01000": 1,
+        "01021": 1,
+        "01025": 1,
+        "02148": 1,
+        "02184": 1,
+        "02226": 1,
+        "02299": 1,
+        "03007": 1,
+        "03008": 1,
+        "03009": 1,
+        "03023": 1,
+        "03148": 1,
+        "03263": 1,
+        "03264": 1,
+        "03305": 1,
+        "04017": 1,
+        "04020": 1,
+        "04103": 1,
+        "04149": 1,
+        "04150": 1,
+        "04151": 1,
+        "04193": 1,
+        "04265": 1,
+        "05109": 1,
+        "05115": 1,
+        "05118": 1,
+        "05152": 1,
+        "05186": 1,
+        "05192": 1,
+        "05313": 1,
+        "06110": 1,
+        "06111": 1,
+        "06155": 1,
+        "06195": 1,
+        "06276": 1,
+        "07017": 1,
+        "07018": 1,
+        "07110": 1,
+        "07153": 1,
+        "07220": 1,
+        "07261": 1,
+        "07262": 1,
+        "07302": 1,
+        "08019": 1,
+        "08020": 1,
+        "08023": 1,
+        "08028": 1,
+        "08083": 1,
+        "08084": 1,
+        "08085": 1,
+        "08086": 1,
+        "08089": 1,
+        "08091": 1,
+        "08121": 1,
+        "08122": 1,
+        "09021": 1,
+        "09022": 1,
+        "09023": 1,
+        "09025": 1,
+        "09026": 1,
+        "09028": 1,
+        "09029": 1,
+        "09031": 1,
+        "09036": 1,
+        "09037": 1,
+        "09039": 1,
+        "10021": 1,
+        "10023": 1,
+        "10026": 1,
+        "10032": 1,
+        "10034": 1,
+        "11024": 1,
+        "11025": 1,
+        "60106": 1,
+        "60107": 1,
+        "60110": 1,
+        "60115": 1,
+        "60117": 1,
+        "60118": 1,
+        "60121": 1,
+        "60126": 1,
+        "60132": 1
+      }
+    }
+  },
+  "cards": {
+    "01000": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "01021": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "01025": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "01039": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "01070": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "01088": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "01090": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "01523": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "01538": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "01552": {
+      "double_sided": false,
+      "faction_code": "rogue"
+    },
+    "02005": {
+      "double_sided": true,
+      "backimagesrc": "/bundles/cards/02005b.png",
+      "faction_code": "survivor"
+    },
+    "02022": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "02107": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "02148": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "02158": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "02184": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "02226": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "02232": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "02299": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "03001": {
+      "double_sided": true,
+      "backimagesrc": "/bundles/cards/03001b.png",
+      "faction_code": "guardian"
+    },
+    "03007": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "03008": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "03009": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "03023": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "03038": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "03039": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "03148": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "03231": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "03263": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "03264": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "03270": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "03271": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "03305": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04017": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04020": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04024": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "04103": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04149": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04150": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04151": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04152": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "04153": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "04193": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04200": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "04201": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "04265": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "04272": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "04311": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "04313": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "05006": {
+      "double_sided": true,
+      "backimagesrc": "/bundles/cards/05006b.png",
+      "faction_code": "mystic"
+    },
+    "05018": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "05019": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "05026": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "05027": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "05035": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "05109": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "05110": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "05115": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "05118": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "05152": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "05153": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "05186": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "05192": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "05313": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "05314": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "06002": {
+      "double_sided": true,
+      "backimagesrc": "/bundles/cards/06002b.png",
+      "faction_code": "seeker"
+    },
+    "06008": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "06009": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "06023": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "06027": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "06028": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "06034": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "06110": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "06111": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "06155": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "06195": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "06276": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "06277": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "06325": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "07017": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "07018": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "07022": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "07037": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "07110": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "07111": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "07113": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "07153": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "07190": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "07220": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "07261": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "07262": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "07272": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "07302": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08019": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08020": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08023": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08028": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08064": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "08066": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "08067": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "08083": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08084": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08085": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08086": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08089": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08091": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08121": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08122": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "08125": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "09021": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09022": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09023": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09025": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09026": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09028": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09029": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09031": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09036": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09037": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09039": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "09094": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "10019": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "10021": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "10023": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "10026": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "10032": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "10034": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "10046": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "10132": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "11024": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "11025": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "52007": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "53008": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "53011": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "60101": {
+      "double_sided": true,
+      "backimagesrc": "/bundles/cards/60101b.png",
+      "faction_code": "guardian"
+    },
+    "60102": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60103": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "60105": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60106": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60107": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60110": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60111": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60112": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60114": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60115": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60116": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60117": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60118": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60119": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60121": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60126": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60132": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60165": {
+      "double_sided": false,
+      "faction_code": "guardian"
+    },
+    "60209": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "60214": {
+      "double_sided": false,
+      "faction_code": "seeker"
+    },
+    "60424": {
+      "double_sided": false,
+      "faction_code": "mystic"
+    },
+    "60510": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60519": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60555": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60557": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60561": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60562": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60563": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60564": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60565": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60566": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "60568": {
+      "double_sided": false,
+      "faction_code": "survivor"
+    },
+    "90047": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    },
+    "90048": {
+      "double_sided": false,
+      "faction_code": "neutral"
+    }
+  }
+}

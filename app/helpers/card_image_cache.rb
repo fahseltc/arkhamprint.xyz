@@ -2,7 +2,10 @@ require "uri"
 require "open-uri"
 
 module CardImageCache
-  CACHE_DIR = Rails.root.join("tmp", "card_image_cache")
+  # Defaults to tmp/ (wiped on every Render deploy/restart). Set
+  # CARD_IMAGE_CACHE_DIR to a persistent disk path (e.g.
+  # /var/data/card_image_cache on Render) to keep the cache across deploys.
+  CACHE_DIR = Pathname.new(ENV["CARD_IMAGE_CACHE_DIR"].presence || Rails.root.join("tmp", "card_image_cache"))
   # Images older than this are considered stale and re-fetched on next use.
   # ArkhamDB card art is essentially permanent, so 30 days is conservative.
   MAX_AGE = 90.days
@@ -61,6 +64,12 @@ module CardImageCache
     File.rename(tmp_path, cache_path)
     cache_path.to_s
   rescue OpenURI::HTTPError => e
+    # CDN miss: fall back to the ArkhamDB image for the same card.
+    if (fallback = ArkhamDbHelper.arkhamdb_fallback_url(url))
+      Rails.logger.info("CardImageCache: #{url} not on CDN, falling back to #{fallback}")
+      fb_path = path_for(fallback)
+      return cache_hit?(fb_path) ? fb_path.to_s : download_to_cache(fallback, fb_path)
+    end
     # Try .jpg fallback (same logic as open_card_image)
     if url.end_with?(".png")
       jpg_url = url.sub(/\.png$/, ".jpg")

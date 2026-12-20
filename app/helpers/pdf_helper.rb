@@ -273,9 +273,26 @@ module PdfHelper
   private_class_method :processed_image_path, :with_processed_image_cache,
                        :processed_image_cache, :processed_image_files
 
+  # Images within this fraction of the card ratio are scaled to fit exactly
+  # instead of cropped. Some scans (e.g. arkham.build's 06111 Daring at 750x1085)
+  # are a few percent off-ratio and already tightly framed, so cropping cuts
+  # into the title bar and footer; a ~3% squash is invisible on print.
+  FIT_RATIO_TOLERANCE = 0.05
+
   def self.crop_to_card_ratio(img)
     card_ratio = CARD_WIDTH / CARD_HEIGHT
-    if img.width.to_f / img.height > card_ratio
+    img_ratio  = img.width.to_f / img.height
+    return if img_ratio == card_ratio
+
+    if (img_ratio - card_ratio).abs / card_ratio <= FIT_RATIO_TOLERANCE
+      # Keep the longer pixel dimension's resolution: fix width, derive height.
+      target_w = img.width
+      target_h = (img.width / card_ratio).round
+      img.resize "#{target_w}x#{target_h}!"
+      return
+    end
+
+    if img_ratio > card_ratio
       target_w = (img.height * card_ratio).round
       target_h = img.height
     else

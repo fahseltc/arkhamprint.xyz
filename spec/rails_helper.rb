@@ -38,6 +38,15 @@ WebMock.disable_net_connect!
 #   abort e.to_s.strip
 # end
 RSpec.configure do |config|
+  # Specs assume ArkhamDB image URLs regardless of CARD_IMAGE_SOURCE in the
+  # environment (e.g. the Docker dev container); restore it afterwards.
+  config.around do |example|
+    original = Rails.application.config.card_image_source
+    Rails.application.config.card_image_source = :arkhamdb
+    example.run
+  ensure
+    Rails.application.config.card_image_source = original
+  end
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')

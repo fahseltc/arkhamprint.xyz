@@ -1,0 +1,35 @@
+# Local dev/test stack:  docker compose up --build
+# Then open http://localhost:3000
+#
+# Optional settings (CARD_IMAGE_SOURCE, AWS_*, ...) go in .env; see .env.example.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RAILS_ENV: development
+      # Passed through from your shell if set; otherwise .env (or the default) applies.
+      CARD_IMAGE_SOURCE: ${CARD_IMAGE_SOURCE:-arkhamdb}
+      # Memory tuning, mirrored from the Render service's environment so local
+      # memory numbers match production. Keep these in sync with Render.
+      MALLOC_ARENA_MAX: "2"
+      RUBY_GC_HEAP_FREE_SLOTS_MAX_RATIO: "0.20"
+      RUBY_GC_HEAP_FREE_SLOTS_MIN_RATIO: "0.10"
+      RUBY_GC_HEAP_GROWTH_FACTOR: "1.1"
+      RUBY_GC_MALLOC_LIMIT_GROWTH_FACTOR: "1.1"
+    # Same memory cap as Render's low-cost tier, so memory regressions in the
+    # PDF pipeline show up here as an OOM kill instead of in production.
+    mem_limit: 512m
+    volumes:
+      - .:/app
+      - bundle:/usr/local/bundle
+    command: bundle exec rails server -b 0.0.0.0 -p 3000
+
+volumes:
+  bundle:

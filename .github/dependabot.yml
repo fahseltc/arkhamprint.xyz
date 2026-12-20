@@ -5,7 +5,17 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    cooldown:
+      # Skip releases younger than a week to avoid yanked or regressed
+      # versions. Security updates ignore the cooldown.
+      default-days: 7
     groups:
+      # Security fixes (e.g. a vulnerable transitive rack) get their own PR so
+      # they are never held back by an unrelated bump in the weekly group.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       # Bundle all minor and patch gem updates into a single weekly PR so the
       # PR list doesn't fill up with one-line bumps. Major updates are excluded
       # so they still come as individual PRs that get reviewed on their own.
@@ -14,12 +24,13 @@ updates:
         update-types:
           - minor
           - patch
-
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         applies-to: version-updates

@@ -29,6 +29,8 @@ module ArkhamDbHelper
   # deck_type selects the ArkhamDB endpoint (see DECK_API_PATHS).
   def self.fetch_deck(deck_id, deck_type = "decklist")
     api_base = DECK_API_PATHS.fetch(deck_type.to_s, DECK_API_PATHS["decklist"])
+    # Use the parsed body: HTTParty::Response delegates [] to it, but
+    # is_a?(Hash) on the Response wrapper itself is always false.
     response = HTTParty.get(api_base + deck_id.to_s).parsed_response
 
     # When a deck can't be served as JSON — most commonly a /deck/view/ id whose
@@ -144,20 +146,17 @@ module ArkhamDbHelper
       # Re-check inside the lock in case another thread populated it first
       return CARD_META_CACHE[card_id] if CARD_META_CACHE[card_id]
 
-      Rails.logger.debug("CardMetaCache miss: #{card_id}")
-      response = get_card(card_id)
-
-      meta = if response
-        double_sided   = response["double_sided"] == true
-        raw_back_src   = response["backimagesrc"]
-        back_image_url = if double_sided && raw_back_src.present?
-          "https://arkhamdb.com#{raw_back_src}"
-        end
-        {
-          double_sided:   double_sided,
-          back_image_url: back_image_url,
-          faction_code:   response["faction_code"].to_s
-        }
+      # Bundled snapshot first (config/card_meta.json); only cards newer than
+      # the snapshot fall through to a live ArkhamDB request.
+      source = bundled_card_meta[card_id]
+      if source
+        Rails.logger.debug("CardMetaCache bundled: #{card_id}")
+      else
+        Rails.logger.debug("CardMetaCache miss: #{card_id}")
+        source = get_card(card_id)
+      end
+      meta = if source
+        build_card_meta(card_id, source)
       else
         # API error — store a safe fallback so we don't hammer a broken endpoint
         { double_sided: false, back_image_url: nil, faction_code: "neutral" }
@@ -166,6 +165,40 @@ module ArkhamDbHelper
       CARD_META_CACHE[card_id] = meta
       meta
     end
+  end
+
+  # Normalizes ArkhamDB card fields ("double_sided", "backimagesrc",
+  # "faction_code") from either the live API or the bundled snapshot.
+  def self.build_card_meta(card_id, data)
+    double_sided   = data["double_sided"] == true
+    raw_back_src   = data["backimagesrc"]
+    back_image_url = if double_sided && raw_back_src.present?
+      if Rails.application.config.card_image_source == :arkham_build
+        get_card_image_url("#{card_id}b")
+      else
+        "https://arkhamdb.com#{raw_back_src}"
+      end
+    end
+    { double_sided: double_sided, back_image_url: back_image_url, faction_code: data["faction_code"].to_s }
+  end
+
+  # --- Bundled card metadata ------------------------------------------------
+  #
+  # config/card_meta.json is a snapshot of the three fields above for every
+  # ArkhamDB card (player + encounter), so jobs don't need one ArkhamDB request
+  # per card. Regenerate with `bin/rails card_meta:refresh` when new cards
+  # release; cards missing from it are fetched live as before. Loaded lazily
+  # (inside CARD_META_MUTEX) and kept for the process lifetime, ~1-2MB.
+  CARD_META_PATH = Rails.root.join("config", "card_meta.json")
+
+  def self.bundled_card_meta
+    @bundled_card_meta ||=
+      begin
+        JSON.parse(File.read(CARD_META_PATH)).fetch("cards")
+      rescue StandardError => e
+        Rails.logger.warn("Could not load card_meta.json: #{e.message}; card metadata will be fetched live")
+        {}
+      end
   end
 
   # Pre-fetches metadata for many cards concurrently so the per-card
@@ -216,8 +249,24 @@ module ArkhamDbHelper
     end
   end
 
+  ARKHAM_BUILD_IMAGE_BASE = "https://cdn.arkham.build/optimized/".freeze
+  ARKHAMDB_IMAGE_BASE     = "https://arkhamdb.com/bundles/cards/".freeze
+
+  # Image URL for a card id (e.g. "01001" or "01001b"), per the configured
+  # source (config.card_image_source, set via CARD_IMAGE_SOURCE).
   def self.get_card_image_url(card_id)
-    "https://arkhamdb.com/bundles/cards/" + card_id + ".png"
+    if Rails.application.config.card_image_source == :arkham_build
+      "#{ARKHAM_BUILD_IMAGE_BASE}#{card_id}.webp"
+    else
+      "#{ARKHAMDB_IMAGE_BASE}#{card_id}.png"
+    end
+  end
+
+  # ArkhamDB equivalent of a cdn.arkham.build URL, used as a fetch fallback
+  # when the CDN doesn't have a card. Returns nil for any other URL.
+  def self.arkhamdb_fallback_url(url)
+    return nil unless url.to_s.start_with?(ARKHAM_BUILD_IMAGE_BASE)
+    "#{ARKHAMDB_IMAGE_BASE}#{File.basename(url, '.*')}.png"
   end
 
   def self.get_all_cards

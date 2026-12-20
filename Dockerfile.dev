@@ -1,0 +1,20 @@
+# Development/testing image only. Production runs as a native Ruby service on
+# Render (no Docker), so this file is not used for deploys.
+FROM ruby:3.3.5-slim
+
+# imagemagick: required by mini_magick (needs webp support for CARD_IMAGE_SOURCE=arkham_build)
+# build-essential/git: native gem builds
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+      build-essential git curl imagemagick libyaml-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+COPY . .
+
+EXPOSE 3000
+CMD ["bundle", "exec", "rails", "server", "-b", "0.0.0.0", "-p", "3000"]

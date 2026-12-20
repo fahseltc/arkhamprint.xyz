@@ -1,0 +1,25 @@
+# Representative ArkhamDB decks for `bin/rails bench:memory`.
+#
+# Picked from a survey of 359 published decklists (Dec 2025 - Dec 2026):
+# 83% are 30-39 cards, 13% are 40-49, and a handful run 50-82. Deck ids are
+# published decklists (/decklist/view/<id>) unless deck_type says otherwise.
+#
+# Each deck is run once per entry in `modes` (see bench.rake for definitions).
+# "fronts" is the common case; "duplex_printshop" is the heaviest option set
+# (backs double the image count and printshop spacing adds mirrored bleed).
+decks:
+  - id: 66539
+    label: "Typical: Ashcan Pete, 33 cards"
+    modes: [fronts, duplex_printshop]
+  - id: 65353
+    label: "Bonded cards: Marie Lambeau, 36 cards + bonded"
+    modes: [fronts]
+  - id: 48985
+    label: "Parallel/off-ratio art: Nathaniel Cho, ~66 images"
+    modes: [fronts]
+  - id: 60253
+    label: "Large: Mandy Thompson, 56 cards"
+    modes: [fronts, duplex_printshop]
+  - id: 64289
+    label: "Worst case: Mark Harrigan, 82 unique cards"
+    modes: [fronts, duplex_printshop]

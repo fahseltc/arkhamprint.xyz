@@ -1,0 +1,32 @@
+name: "Dependency security audit"
+# Runs separately from the lint job so an advisory against an unrelated gem
+# (e.g. a transitive rack/websocket-driver) never hides test/rubocop/brakeman
+# results. The advisory DB changes daily, so a scheduled run on master catches
+# new advisories even when no PR is open.
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+    paths: [ "Gemfile", "Gemfile.lock" ]
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Install Ruby and gems
+        uses: ruby/setup-ruby@0481980f17b760ef6bca5e8c55809102a0af1e5a # v1.263.0
+        with:
+          bundler-cache: true
+      - name: Generate binstubs
+        run: bundle binstubs bundler-audit
+      # On PRs this is advisory only: a vulnerability already in master's
+      # lockfile must not block unrelated bumps. It stays a hard failure on
+      # master pushes and the nightly schedule, where it signals real exposure.
+      - name: Security audit dependencies
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        run: bin/bundler-audit --update

@@ -10,6 +10,35 @@ RSpec.describe "ArkhamDbHelper card metadata cache" do
   # example deterministically exercises the miss-then-hit path.
   before { ArkhamDbHelper::CARD_META_CACHE.delete(card_id) }
   after  { ArkhamDbHelper::CARD_META_CACHE.delete(card_id) }
+  # Most examples exercise the live-API path, so hide the bundled snapshot by
+  # default; the "bundled snapshot" examples re-stub it.
+  before { allow(ArkhamDbHelper).to receive(:bundled_card_meta).and_return({}) }
+
+  describe "bundled snapshot (config/card_meta.json)" do
+    it "serves a bundled card without calling the API" do
+      allow(ArkhamDbHelper).to receive(:bundled_card_meta).and_return(
+        card_id => { "faction_code" => "guardian", "double_sided" => true, "backimagesrc" => "/bundles/cards/01001b.png" }
+      )
+      expect(ArkhamDbHelper).not_to receive(:get_card)
+      info = ArkhamDbHelper.get_card_back_info(card_id)
+      expect(info).to eq(double_sided: true, back_image_url: "https://arkhamdb.com/bundles/cards/01001b.png", faction_code: "guardian")
+    end
+
+    it "falls back to a live request for a card missing from the snapshot" do
+      allow(ArkhamDbHelper).to receive(:bundled_card_meta).and_return({})
+      expect(ArkhamDbHelper).to receive(:get_card).with(card_id).once.and_return(
+        "double_sided" => false, "backimagesrc" => nil, "faction_code" => "seeker"
+      )
+      expect(ArkhamDbHelper.get_card_back_info(card_id)[:faction_code]).to eq("seeker")
+    end
+
+    it "ships a snapshot that covers core-set and encounter cards" do
+      meta = JSON.parse(File.read(ArkhamDbHelper::CARD_META_PATH)).fetch("cards")
+      expect(meta["01001"]).to include("double_sided" => true, "faction_code" => "guardian")
+      expect(meta["01104"]).to include("faction_code" => "mythos")
+    end
+  end
+
 
   describe ".get_card_back_info" do
     it "fetches once on a miss and returns normalized back info" do

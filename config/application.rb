@@ -37,6 +37,12 @@ module Arkhamprint
     force_local = ActiveModel::Type::Boolean.new.cast(ENV["FORCE_USE_LOCAL"])
     config.pdf_storage_mode = (ENV["AWS_BUCKET"].present? && !force_local) ? :s3 : :local
 
+    # Where card images come from: :arkhamdb (default, PNG/JPG) or
+    # :arkham_build (cdn.arkham.build, 750x1050 webp). Set CARD_IMAGE_SOURCE
+    # to "arkham_build" to switch; unknown values fall back to :arkhamdb.
+    image_source = ENV["CARD_IMAGE_SOURCE"].to_s.strip.downcase.tr("-", "_")
+    config.card_image_source = image_source == "arkham_build" ? :arkham_build : :arkhamdb
+
     # Add your custom hosts
     config.hosts << "arkhamprint-xyz.onrender.com"
     config.hosts << "arkhamprint.xyz"
