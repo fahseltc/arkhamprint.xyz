@@ -183,6 +183,21 @@
     };
   }
 
+  // Google Analytics parameters shared by every event for one PDF job, so
+  // reports can split by tab (job_type: deck / card_list / scenario) and by
+  // print options. Event names stay "deck_..." for every tab to keep existing
+  // GA history comparable; job_type is what tells them apart. Values are
+  // strings because GA4 custom dimensions are text.
+  function jobAnalytics(jobType, opts) {
+    return {
+      job_type:     jobType,
+      print_backs:  String(!!opts.print_backs),
+      card_spacing: opts.card_spacing || "home",
+      cut_marks:    String(!!opts.cut_marks),
+      duplex_mode:  opts.print_backs ? (opts.duplex_mode || "none") : "none"
+    };
+  }
+
   // Wire up duplex section visibility for a given tab suffix.
   function initDuplexToggle(tab) {
     const toggle = () => $(`#duplexModeSection_${tab}`).toggle($(`#print_backs_check_${tab}`).is(':checked'));
@@ -220,19 +235,21 @@
     const modalContent = $("#byDeckUrlModalContent");
     showModal(modalContent);
 
+    const opts = printOptions('deck');
+    const analytics = jobAnalytics("deck", opts);
     fetch("/pdf_jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           deck_id: deckId,
           deck_type: deck.type,
-          ...printOptions('deck')
+          ...opts
         })
       })
       .then(res => res.json())
       .then(data => {
-        gtag("event", "deck_job_created", { "deck_id": deckId, "deck_type": deck.type, "pdf_job_id": data.pdf_job_id });
-        pollPdfJob(data.pdf_job_id);
+        gtag("event", "deck_job_created", { ...analytics, "deck_id": deckId, "deck_type": deck.type, "pdf_job_id": data.pdf_job_id });
+        pollPdfJob(data.pdf_job_id, analytics);
       })
       .catch(err => {
         modalInstance._config.backdrop = true;
@@ -242,7 +259,9 @@
       });
   }
 
-  function pollPdfJob(pdfJobId) {
+  // analytics: the job's shared GA parameters (see jobAnalytics), added to
+  // every lifecycle event below.
+  function pollPdfJob(pdfJobId, analytics = {}) {
     const interval = 2000;
     const maxConsecutiveErrors = 5;
     const startTime = Date.now();
@@ -269,28 +288,37 @@
           consecutiveErrors = 0;
           if (data.status === "completed") {
             const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
-            gtag("event", "deck_pdf_completed", { "pdf_job_id": pdfJobId, "duration_seconds": elapsedSec });
-            const downloadUrl = data.file_url.startsWith("http") ? data.file_url : `/pdf_jobs/${pdfJobId}/download`;
+            // image_count = cards drawn (backs included), for comparing
+            // generation time against job size.
+            gtag("event", "deck_pdf_completed", { ...analytics, "pdf_job_id": pdfJobId, "duration_seconds": elapsedSec, "image_count": data.max_progress || 0 });
+            // via= tags how the download was opened, for the server log
+            // (counts users whose ad blockers drop GA too). Only our own
+            // /download route gets it; legacy absolute file_urls go direct.
+            const viaUrl = (via) => data.file_url.startsWith("http") ? data.file_url : `/pdf_jobs/${pdfJobId}/download?via=${via}`;
             modalInstance._config.backdrop = true;
             modalInstance._config.keyboard = true;
             // window.open runs long after the user's click here, so browsers
             // (notably Firefox) may treat it as an unrequested popup and block
             // it, in which case it returns null. Always offer a real link: a
             // click on it is a user gesture and is never blocked.
-            const popup = window.open(downloadUrl, "_blank");
+            const popup = window.open(viaUrl("popup"), "_blank");
             const blocked = !popup || popup.closed || typeof popup.closed === "undefined";
             const link = $("<a>", {
-              href: downloadUrl, target: "_blank", rel: "noopener",
+              href: viaUrl("button"), target: "_blank", rel: "noopener",
               class: "btn btn-primary btn-lg mt-2", text: "Download PDF"
             });
+            // The page can't see inside the new tab (it's another site), so
+            // "a tab opened" is as far as we can track.
+            link.on("click", () => gtag("event", "deck_pdf_opened", { ...analytics, "pdf_job_id": pdfJobId, "open_method": "button" }));
             const body = $("<div>", { class: "modal-body text-center" });
             if (blocked) {
               body.append($("<p>", { class: "mb-1", text: "Your PDF is ready!" }))
                   .append($("<p>", { class: "small text-muted", text: "Your browser blocked it from opening automatically. Click below to download it." }))
                   .append(link);
               link.on("click", () => setTimeout(() => modalInstance.hide(), 500));
-              gtag("event", "deck_pdf_popup_blocked", { "pdf_job_id": pdfJobId });
+              gtag("event", "deck_pdf_popup_blocked", { ...analytics, "pdf_job_id": pdfJobId });
             } else {
+              gtag("event", "deck_pdf_opened", { ...analytics, "pdf_job_id": pdfJobId, "open_method": "auto_popup" });
               body.append($("<p>", { class: "mb-1", text: "Download ready! It opened in a new tab." }))
                   .append($("<p>", { class: "small text-muted mb-0", text: "Didn't see it?" }))
                   .append(link.removeClass("btn-lg"));
@@ -301,11 +329,12 @@
             modalInstance._config.backdrop = true;
             modalInstance._config.keyboard = true;
             modalContent.html(`<div class="modal-body text-center text-danger">Failed: ${data.error_message}</div>`);
-            gtag("event", "deck_pdf_failed", { "pdf_job_id": pdfJobId, "error_message": data.error_message });
+            gtag("event", "deck_pdf_failed", { ...analytics, "pdf_job_id": pdfJobId, "error_message": data.error_message });
           } else if (data.status === "cancelled") {
             modalInstance._config.backdrop = true;
             modalInstance._config.keyboard = true;
             modalContent.html(`<div class="modal-body text-center">Cancelled.</div>`);
+            gtag("event", "deck_pdf_cancelled", { ...analytics, "pdf_job_id": pdfJobId, "duration_seconds": Math.floor((Date.now() - startTime) / 1000), "cards_done": data.current_progress || 0 });
           } else {
             let progress = 0;
             if (data.current_progress && data.max_progress) {
@@ -354,18 +383,27 @@
     const modalContent = $("#byDeckUrlModalContent");
     showModal(modalContent);
 
+    const opts = printOptions('cardlist');
+    const analytics = jobAnalytics("card_list", opts);
     fetch("/pdf_jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           card_ids: cardListArray,
-          ...printOptions('cardlist')
+          ...opts
         })
       })
       .then(res => res.json())
       .then(data => {
-        gtag("event", "card_list_job_created", { "card_ids": cardListArray, "pdf_job_id": data.pdf_job_id });
-        pollPdfJob(data.pdf_job_id);
+        // GA4 cuts parameter values off at 100 characters, so send the ids as
+        // a (possibly truncated) string plus an exact count.
+        gtag("event", "card_list_job_created", {
+          ...analytics,
+          "card_ids": cardListArray.join(",").slice(0, 100),
+          "card_count": cardListArray.length,
+          "pdf_job_id": data.pdf_job_id
+        });
+        pollPdfJob(data.pdf_job_id, analytics);
       })
       .catch(err => {
         modalInstance._config.backdrop = true;
@@ -386,19 +424,22 @@
     const modalContent = $("#byDeckUrlModalContent");
     showModal(modalContent);
 
+    const opts = printOptions('campaign');
+    const analytics = jobAnalytics("scenario", opts);
     fetch("/pdf_jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           scenario_title: campaignTitle,
           campaign_file: campaignFile,
-          ...printOptions('campaign')
+          ...opts
         })
       })
       .then(res => res.json())
       .then(data => {
-        gtag("event", "deck_job_created", { "scenario_title": campaignTitle, "pdf_job_id": data.pdf_job_id });
-        pollPdfJob(data.pdf_job_id);
+        // Same event name as decks (kept for GA history); job_type tells them apart.
+        gtag("event", "deck_job_created", { ...analytics, "scenario_title": campaignTitle, "campaign_file": campaignFile, "pdf_job_id": data.pdf_job_id });
+        pollPdfJob(data.pdf_job_id, analytics);
       })
       .catch(err => {
         modalInstance._config.backdrop = true;

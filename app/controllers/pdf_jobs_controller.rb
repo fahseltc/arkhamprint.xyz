@@ -52,6 +52,13 @@ class PdfJobsController < ApplicationController
 
     return head :not_found unless pdf_job.status == "completed"
 
+    # The page tags its download links ?via=popup (auto-open) or ?via=button
+    # (Download PDF click). Logged server-side so downloads are counted even
+    # for visitors whose ad blockers stop Google Analytics. Whitelisted so
+    # arbitrary input never reaches the log.
+    via = %w[popup button].include?(params[:via]) ? params[:via] : "direct"
+    Rails.logger.info("PDF download job=#{pdf_job.short_id} via=#{via}")
+
     file_url = pdf_job.file_url
 
     if file_url.start_with?("http")
