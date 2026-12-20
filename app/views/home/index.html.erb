@@ -236,7 +236,9 @@
     showModal(modalContent);
 
     const opts = printOptions('deck');
-    const analytics = jobAnalytics("deck", opts);
+    // What was requested rides along on every event for this job (created,
+    // completed, failed, ...), so a failure says which deck it was.
+    const analytics = { ...jobAnalytics("deck", opts), "deck_id": deckId, "deck_type": deck.type };
     fetch("/pdf_jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -248,7 +250,7 @@
       })
       .then(res => res.json())
       .then(data => {
-        gtag("event", "deck_job_created", { ...analytics, "deck_id": deckId, "deck_type": deck.type, "pdf_job_id": data.pdf_job_id });
+        gtag("event", "deck_job_created", { ...analytics, "pdf_job_id": data.pdf_job_id });
         pollPdfJob(data.pdf_job_id, analytics);
       })
       .catch(err => {
@@ -384,7 +386,14 @@
     showModal(modalContent);
 
     const opts = printOptions('cardlist');
-    const analytics = jobAnalytics("card_list", opts);
+    // GA4 cuts parameter values off at 100 characters, so the ids go as a
+    // (possibly truncated) string plus an exact count. Both ride along on
+    // every event for this job.
+    const analytics = {
+      ...jobAnalytics("card_list", opts),
+      "card_ids": cardListArray.join(",").slice(0, 100),
+      "card_count": cardListArray.length
+    };
     fetch("/pdf_jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -395,14 +404,7 @@
       })
       .then(res => res.json())
       .then(data => {
-        // GA4 cuts parameter values off at 100 characters, so send the ids as
-        // a (possibly truncated) string plus an exact count.
-        gtag("event", "card_list_job_created", {
-          ...analytics,
-          "card_ids": cardListArray.join(",").slice(0, 100),
-          "card_count": cardListArray.length,
-          "pdf_job_id": data.pdf_job_id
-        });
+        gtag("event", "card_list_job_created", { ...analytics, "pdf_job_id": data.pdf_job_id });
         pollPdfJob(data.pdf_job_id, analytics);
       })
       .catch(err => {
@@ -425,7 +427,8 @@
     showModal(modalContent);
 
     const opts = printOptions('campaign');
-    const analytics = jobAnalytics("scenario", opts);
+    // Scenario + campaign ride along on every event for this job.
+    const analytics = { ...jobAnalytics("scenario", opts), "scenario_title": campaignTitle, "campaign_file": campaignFile };
     fetch("/pdf_jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -438,7 +441,7 @@
       .then(res => res.json())
       .then(data => {
         // Same event name as decks (kept for GA history); job_type tells them apart.
-        gtag("event", "deck_job_created", { ...analytics, "scenario_title": campaignTitle, "campaign_file": campaignFile, "pdf_job_id": data.pdf_job_id });
+        gtag("event", "deck_job_created", { ...analytics, "pdf_job_id": data.pdf_job_id });
         pollPdfJob(data.pdf_job_id, analytics);
       })
       .catch(err => {

@@ -27,6 +27,7 @@
   <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
 </head>
 
+<% if Rails.env.production? %>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6TZ0NSDJGG"></script>
 <script>
@@ -39,6 +40,16 @@
 
   gtag('config', 'G-6TZ0NSDJGG');
 </script>
+<% else %>
+<!-- Google Analytics is production-only so local runs don't pollute the real
+     property. This stand-in keeps the page's gtag() calls working and logs
+     what would have been sent. -->
+<script>
+  function gtag() {
+    console.debug("[gtag, not sent outside production]", ...arguments);
+  }
+</script>
+<% end %>
 
 <body>
   <div class="container-fluid">
