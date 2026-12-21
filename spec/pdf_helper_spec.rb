@@ -115,6 +115,22 @@ RSpec.describe PdfHelper do
       expect(page_count(file)).to eq(1)
     end
 
+    it "deletes a cache-overflow image after opening it but keeps real cache files" do
+      overflow_dir = Pathname.new(Dir.mktmpdir("overflow_pdf_spec"))
+      stub_const("CardImageCache::OVERFLOW_DIR", overflow_dir)
+      overflow_copy = write_png(overflow_dir.join("copy.png").to_s)
+      url = "https://cdn.arkham.build/optimized/overflow.png"
+      allow(CardImageCache).to receive(:fetch).with(url).and_return(overflow_copy)
+
+      file = generate({ url => 1, front_a => 1 })
+
+      expect(page_count(file)).to eq(1)
+      expect(File.exist?(overflow_copy)).to be false
+      expect(File.exist?(front_a)).to be true
+    ensure
+      FileUtils.rm_rf(overflow_dir)
+    end
+
     it "removes its per-page temp files once the merged PDF is returned" do
       generate({ front_a => 20 })
 

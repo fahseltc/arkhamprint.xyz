@@ -334,7 +334,13 @@ module PdfHelper
     resolved = source.start_with?("http") ? CardImageCache.fetch(source) : source
     return nil unless resolved
 
-    MiniMagick::Image.open(resolved)
+    begin
+      # MiniMagick copies the file into its own tempfile, so an overflow copy
+      # (cache disk full) can be deleted as soon as it has been opened.
+      MiniMagick::Image.open(resolved)
+    ensure
+      CardImageCache.discard_overflow(resolved)
+    end
   rescue StandardError => e
     Rails.logger.warn("Failed to open #{source}: #{e.message}")
     nil
