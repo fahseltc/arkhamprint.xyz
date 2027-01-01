@@ -18,7 +18,15 @@ PDF generation runs as a background job (ActiveJob, `:async` adapter — jobs ru
 in-process, no separate worker). The browser submits a job, then polls for
 status and progress. In production completed PDFs are stored in S3 and served
 via a short-lived presigned URL. Large PDFs are built one page at a time and
-merged in bounded batches to keep memory flat under the cap.
+merged in bounded batches to keep memory flat under the cap. At most
+`PDF_MAX_CONCURRENT_JOBS` (default 2) PDF jobs render at once, freed heap is
+returned to the OS after each job, and an idle web process that is still over
+`WORKER_RESTART_MB` (default 420 in production) restarts itself. See
+`app/helpers/pdf_job_gate.rb`.
+
+Recommended Render environment variables for the memory cap:
+`MALLOC_ARENA_MAX=2`, `MALLOC_TRIM_THRESHOLD_`, `MALLOC_MMAP_THRESHOLD_` (note the
+trailing underscores), plus the `RUBY_GC_HEAP_*` tuning variables.
 
 For a deeper architecture overview see the steering docs in `.kiro/steering/`.
 

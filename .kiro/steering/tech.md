@@ -38,7 +38,8 @@
   (`AWS_REGION`, `AWS_BUCKET` env vars).
 - **Job queue:** ActiveJob with the `:async` adapter — jobs run in-process on a
   thread pool inside Puma. There is no separate worker process (avoids a second
-  paid Render service). This means job memory competes with web request memory.
+  paid Render service). This means job memory competes with web request memory,
+  so `PdfJobGate` caps concurrent jobs and trims memory (see pdf-pipeline.md).
 
 ## Common commands
 

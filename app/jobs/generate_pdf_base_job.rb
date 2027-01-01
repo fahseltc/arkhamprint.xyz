@@ -8,17 +8,22 @@ class GeneratePdfBaseJob < ApplicationJob
   # The find/parse/generate/store flow plus cancel/failure handling lives here
   # so it stays consistent across all job types.
   def perform(pdf_job_id, pdf_params)
-    @pdf_job = PdfJob.find(pdf_job_id)
-    @pdf_params = pdf_params
-    begin
-      parse_common_params
-      parse_params
-      store_pdf(generate_pdf_bin)
-    rescue PdfGenerationCancelled
-      @pdf_job.update!(status: "cancelled")
-    rescue => e
-      @pdf_job.update!(status: "failed", error_message: e.message)
-      raise
+    # PdfJobGate caps concurrent jobs and trims memory afterwards. The PdfJob is
+    # loaded only once a slot is free so a job that waited in line doesn't hold
+    # a stale snapshot (see report_progress).
+    PdfJobGate.run do
+      @pdf_job = PdfJob.find(pdf_job_id)
+      @pdf_params = pdf_params
+      begin
+        parse_common_params
+        parse_params
+        store_pdf(generate_pdf_bin)
+      rescue PdfGenerationCancelled
+        @pdf_job.update!(status: "cancelled")
+      rescue => e
+        @pdf_job.update!(status: "failed", error_message: e.message)
+        raise
+      end
     end
   end
 

@@ -42,3 +42,6 @@ plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]
 pidfile ENV["PIDFILE"] if ENV["PIDFILE"]
 
 preload_app!
+# Lets PdfJobGate know it is in a cluster worker, where asking the master for a
+# phased restart (SIGUSR1) is safe. See app/helpers/pdf_job_gate.rb.
+on_worker_boot { ENV["PUMA_CLUSTER_WORKER"] = "1" }

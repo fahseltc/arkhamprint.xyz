@@ -23,6 +23,7 @@ app/
     arkham_db_helper.rb          # ArkhamDB API + card metadata cache
     card_image_cache.rb          # on-disk image cache
     card_back_helper.rb          # local faction card-back asset lookup
+    pdf_job_gate.rb              # job concurrency cap + heap trim + idle restart
     letter_page.rb, pdf_helper.rb, application_helper.rb
   models/
     pdf_job.rb                   # job state (Redis or file backed), no DB

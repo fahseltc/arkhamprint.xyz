@@ -70,6 +70,39 @@ memory logs (`Merged batch ... mem=`) creep toward the cap, lower it.
 Merging uses the **`hexapdf` gem** (pure Ruby), NOT the `pdfunite` binary —
 Render's native build can't `apt-get` system packages.
 
+## Concurrency cap, heap trim and idle restart (`PdfJobGate`)
+
+`app/helpers/pdf_job_gate.rb` wraps `GeneratePdfBaseJob#perform` (the whole
+body, including `PdfJob.find`) in `PdfJobGate.run`. Everything is
+process-local, because jobs run on the `:async` thread pool inside the Puma
+worker.
+
+- **Cap:** at most `PDF_MAX_CONCURRENT_JOBS` (default 2) jobs render at once.
+  Extra jobs wait on a condition variable and their `PdfJob` stays "pending".
+  The record is loaded only after a slot is free, so a job that waited never
+  writes a stale snapshot over "cancelled" (same hazard as in
+  `report_progress`).
+- **Trim:** after every job (success, failure, or cancel) it runs a full GC and
+  glibc `malloc_trim(0)` via Fiddle. Without this the RSS ratchets up after
+  large jobs and never falls (seen on Render: idle floor rose ~380MB to ~503MB
+  over a week, ending in an OOM kill on 2026-12-29). `malloc_trim` is a no-op
+  where unavailable (macOS, Windows, musl). The `fiddle` gem is in the Gemfile
+  because it stops being a default gem in Ruby 3.5.
+- **Idle self-restart:** when no job is running or waiting and RSS is still over
+  `WORKER_RESTART_MB` (default 420 in production, 0/off elsewhere), the worker
+  sends SIGUSR1 to the Puma master (phased restart). It only acts inside a
+  cluster worker (`config/puma.rb` sets `PUMA_CLUSTER_WORKER=1` in
+  `on_worker_boot`). With a single worker there is a few seconds' gap while
+  the new worker boots. This replaces `puma_worker_killer`, which can't see
+  in-process job state and would kill a worker mid-job, leaving the `PdfJob`
+  "pending" forever.
+- **Render env vars that complement it:** `MALLOC_ARENA_MAX=2`,
+  `MALLOC_TRIM_THRESHOLD_`, `MALLOC_MMAP_THRESHOLD_` (trailing underscores
+  required), and the `RUBY_GC_HEAP_*` / `RUBY_GC_MALLOC_LIMIT_GROWTH_FACTOR`
+  tuning variables.
+- Log line to watch: `Trimmed memory idle=... mem=A->B`. The `mem=` values are
+  the Ruby process RSS; Render's container graph reads roughly 60-70MB higher.
+
 ## Temp files
 
 All intermediate and final PDFs go to `tmp/pdf_work/` (`PDF_TMP_DIR`), not the

@@ -51,6 +51,8 @@ gem "mini_magick", "~> 5.4"
 gem "whenever"
 # Lightweight process memory reporting (reads /proc), used for job memory logs
 gem "get_process_mem"
+# malloc_trim via Fiddle (app/helpers/pdf_job_gate.rb); a default gem until Ruby 3.5
+gem "fiddle"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
