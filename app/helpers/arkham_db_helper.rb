@@ -31,7 +31,8 @@ module ArkhamDbHelper
     api_base = DECK_API_PATHS.fetch(deck_type.to_s, DECK_API_PATHS["decklist"])
     # Use the parsed body: HTTParty::Response delegates [] to it, but
     # is_a?(Hash) on the Response wrapper itself is always false.
-    response = HTTParty.get(api_base + deck_id.to_s).parsed_response
+    http_response = HTTParty.get(api_base + deck_id.to_s)
+    response = http_response.parsed_response
 
     # When a deck can't be served as JSON — most commonly a /deck/view/ id whose
     # owner hasn't set it to public — ArkhamDB returns an HTML page instead of a
@@ -39,6 +40,7 @@ module ArkhamDbHelper
     # is nil. Fail with a clear, user-facing message rather than a NoMethodError
     # deep in the pipeline. See issue #153.
     unless response.is_a?(Hash) && response["slots"].is_a?(Hash)
+      Rails.logger.warn("ArkhamDB deck fetch failed deck=#{deck_id} type=#{deck_type} http=#{http_response.code} content_type=#{http_response.headers["content-type"].inspect}")
       raise DeckNotAvailableError,
             "Deck #{deck_id} could not be loaded from ArkhamDB. If it's an " \
             "unpublished deck, make sure it's set to public in your ArkhamDB settings."
@@ -67,7 +69,9 @@ module ArkhamDbHelper
   # index). It's read on every home page load and every scenario job, so parse
   # it once and memoize for the process lifetime rather than re-reading from
   # disk each time.
-  SCENARIOS_PATH = Rails.root.join("scenarios.json")
+  SCENARIOS_PATH = Rails.root.join("data", "scenarios.json")
+  # Per-campaign encounter-card files named by the "file" field in the index.
+  CAMPAIGNS_DIR = Rails.root.join("data", "campaigns")
 
   def self.scenarios_index
     @scenarios_index ||= JSON.parse(File.read(SCENARIOS_PATH))
@@ -122,7 +126,7 @@ module ArkhamDbHelper
     if response.code == 200
       response
     else
-      Rails.logger.error("error when trying to collect card with ID #{card_id}")
+      Rails.logger.error("ArkhamDB card lookup failed card=#{card_id} http=#{response.code} url=#{card_api}#{card_id}; using fallback metadata")
       nil
     end
   end
@@ -244,9 +248,34 @@ module ArkhamDbHelper
     meta = get_card_back_info(card_id)
     if meta[:double_sided] && meta[:back_image_url]
       meta[:back_image_url]
+    elsif (linked_back = linked_back_code(card_id))
+      get_card_image_url(linked_back)
     else
       CardBackHelper.path_for(meta[:faction_code])
     end
+  end
+
+  # ArkhamDB stores some two-sided cards (e.g. Lily Chen's Discipline asset,
+  # 08011) as two linked entries, "08011a" and "08011b", with no plain "08011".
+  # Returns the "a" code for a bare 5-digit code that only exists that way, and
+  # the code unchanged otherwise (including when the bundled snapshot is
+  # unavailable).
+  def self.canonical_card_code(code)
+    return code unless code.to_s.match?(/\A\d{5}\z/)
+
+    meta = bundled_card_meta
+    return code if meta.key?(code) || !meta.key?("#{code}a")
+
+    "#{code}a"
+  end
+
+  # For an "a" card whose "b" side is its own ArkhamDB entry, the "b" code
+  # (that card's real reverse); nil for every other card.
+  def self.linked_back_code(card_id)
+    return nil unless card_id.to_s.match?(/\A\d{5}a\z/)
+
+    back = "#{card_id.to_s.chomp('a')}b"
+    bundled_card_meta.key?(back) ? back : nil
   end
 
   ARKHAM_BUILD_IMAGE_BASE = "https://cdn.arkham.build/optimized/".freeze

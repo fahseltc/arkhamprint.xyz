@@ -63,6 +63,11 @@ class GeneratePdfFromCardListJob < GeneratePdfBaseJob
   def get_cards_hash
     cards_hash = {}
     @card_ids.each do |id|
+      canonical = ArkhamDbHelper.canonical_card_code(id)
+      if canonical != id
+        Rails.logger.info("Card list: #{id} is a two-sided card stored as #{canonical}/#{id}b on ArkhamDB; using #{canonical}")
+        id = canonical
+      end
       img_url = ArkhamDbHelper.get_card_image_url(id)
       cards_hash[img_url] = (cards_hash[img_url] || 0) + 1 if img_url.present?
     end

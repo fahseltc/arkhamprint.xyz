@@ -7,6 +7,10 @@ Rails.application.configure do
   # Short-circuit automated scanner probes (PHP webshell scanners, WordPress
   # probes, etc.) before they reach the router, eliminating log noise.
   config.middleware.insert_before 0, RejectProbesMiddleware
+  # Anything else that misses the router (unknown URLs) is still a plain 404, but
+  # skip Rails' "RoutingError + backtrace" log block for it; only the one
+  # "Started GET ..." line remains.
+  #config.action_dispatch.log_rescued_responses = false
 
   # Code is not reloaded between requests.
   config.enable_reloading = false

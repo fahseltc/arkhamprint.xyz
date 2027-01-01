@@ -18,7 +18,7 @@ exposed as a tab in the UI:
 2. **From Card List** — paste a comma/space separated list of ArkhamDB card
    IDs (e.g. `01022, 01044`).
 3. **Campaigns** — pick a single scenario from a bundled index of
-   encounter-card data (`scenarios.json` + per-campaign JSON files). There is
+   encounter-card data (`data/scenarios.json` + per-campaign files in `data/campaigns/`). There is
    deliberately no "whole campaign at once" option — it produced PDFs large
    enough to threaten the 512MB memory cap.
 

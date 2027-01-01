@@ -196,6 +196,32 @@ are local `CardBackHelper` paths and are skipped. Do not add a separate
 `#{code}b` entry when building the card list — that would double-print the
 back in duplex mode.
 
+## Linked a/b cards
+
+ArkhamDB stores some two-sided cards as two entries, e.g. `08011a` and `08011b`,
+with no plain `08011`. A bare code in the Card List tab would 404 on both image
+hosts and the card silently vanished from the PDF.
+`ArkhamDbHelper.canonical_card_code` maps such a bare code to its `a` side (using
+the bundled `config/card_meta.json`), and `resolve_back_url` uses the linked `b`
+card as the back of an `a` card (via `linked_back_code`). With backs off, the `b`
+side still prints as its own card (see "Real backs" above). Re-run
+`rake card_meta:refresh` when new packs release so new a/b pairs are known.
+## Missing card images (warnings)
+
+A card whose image can't be loaded (404 on every host, disk full, unreadable
+file) is left as a blank slot rather than failing the job. Each run records
+what was missing: `CardImageCache.last_error` explains a failed fetch in plain
+words, `PdfHelper.processed_image_path` stores `{ source => { reason:, count: } }`
+in a per-run thread-local (a failed source is fetched once, later copies just
+bump `count`), and `PdfHelper.take_missing_images` hands it to the job.
+`GeneratePdfBaseJob#store_pdf` turns it into `PdfJob#warnings`
+(`[{ "card", "copies", "reason" }]`, merged per card code), logs one
+`completed with N card(s) missing from the PDF` warning line, and
+`GET /pdf_jobs/:id` returns `warnings`. The home page shows them in the
+completion dialog (and keeps it open instead of auto-closing) and fires the
+`deck_pdf_missing_cards` GA event (shared `analytics` fields + `pdf_job_id`,
+`missing_count`, `missing_cards` = comma-joined card codes cut to 100 chars). New job types get this for free as long as
+they render through `PdfHelper.generate` / `generate_with_backs`.
 ## Rules of thumb when changing this subsystem
 
 - Evaluate every change for **peak memory**, not just correctness. Log

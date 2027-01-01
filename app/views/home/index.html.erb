@@ -277,6 +277,21 @@
       fetch(`/pdf_jobs/${pdfJobId}/cancel`, { method: "POST" }).catch(err => console.error(err));
     });
 
+    // Cards whose image couldn't be loaded are left blank in the PDF; the job
+    // reports them in `warnings` ({ card, copies, reason }). Built with .text(),
+    // never HTML: `card` echoes what the user typed.
+    function buildMissingCardsWarning(warnings) {
+      const total = warnings.length;
+      const box = $("<div>", { class: "alert alert-warning text-start small mt-3 mb-0" });
+      box.append($("<strong>").text(`${total} card${total === 1 ? "" : "s"} could not be found, so ${total === 1 ? "its slot is" : "their slots are"} blank in your PDF:`));
+      const list = $("<ul>", { class: "mb-0 mt-1" });
+      warnings.slice(0, 10).forEach(w => {
+        const copies = w.copies > 1 ? ` (${w.copies} copies)` : "";
+        list.append($("<li>").text(`${w.card}${copies}: ${w.reason}`));
+      });
+      if (total > 10) list.append($("<li>").text(`...and ${total - 10} more`));
+      return box.append(list);
+    }
     function checkStatus() {
       fetch(`/pdf_jobs/${pdfJobId}`, { headers: { "Accept": "application/json" } })
         .then(res => {
@@ -312,6 +327,7 @@
             // The page can't see inside the new tab (it's another site), so
             // "a tab opened" is as far as we can track.
             link.on("click", () => gtag("event", "deck_pdf_opened", { ...analytics, "pdf_job_id": pdfJobId, "open_method": "button" }));
+            const warnings = Array.isArray(data.warnings) ? data.warnings : [];
             const body = $("<div>", { class: "modal-body text-center" });
             if (blocked) {
               body.append($("<p>", { class: "mb-1", text: "Your PDF is ready!" }))
@@ -324,7 +340,12 @@
               body.append($("<p>", { class: "mb-1", text: "Download ready! It opened in a new tab." }))
                   .append($("<p>", { class: "small text-muted mb-0", text: "Didn't see it?" }))
                   .append(link.removeClass("btn-lg"));
-              setTimeout(() => modalInstance.hide(), 6000);
+              // Keep the dialog open when there are warnings so they get read.
+              if (!warnings.length) setTimeout(() => modalInstance.hide(), 6000);
+            }
+            if (warnings.length) {
+              body.append(buildMissingCardsWarning(warnings));
+              gtag("event", "deck_pdf_missing_cards", { ...analytics, "pdf_job_id": pdfJobId, "missing_count": warnings.length, "missing_cards": warnings.map(w => w.card).join(",").slice(0, 100) });
             }
             modalContent.empty().append(body);
           } else if (data.status === "failed") {

@@ -46,7 +46,7 @@ RSpec.describe "Card backs OFF prints real backs as their own cards" do
   it "scenario job includes linked and double-sided backs" do
     allow(ArkhamDbHelper).to receive(:scenarios_index).and_return("campaigns" => [ { "file" => "02_x.json" } ])
     allow(File).to receive(:read).and_call_original
-    allow(File).to receive(:read).with(Rails.root.join("02_x.json")).and_return({ "missions" => { "S" => { "scenario_cards" => [
+    allow(File).to receive(:read).with(ArkhamDbHelper::CAMPAIGNS_DIR.join("02_x.json")).and_return({ "missions" => { "S" => { "scenario_cards" => [
       { "id" => "05055", "has_back" => true, "back_id" => "05055b", "faction_code" => "mythos", "quantity" => 1 },
       { "id" => "05060", "has_back" => false, "faction_code" => "mythos", "quantity" => 2 }
     ] } } }.to_json)

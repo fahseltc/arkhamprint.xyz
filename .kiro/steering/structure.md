@@ -39,8 +39,8 @@ config/
   puma.rb                        # workers/threads (memory-tuned)
   schedule.rb                    # whenever cron: cleanup + cache pruning
   environments/                  # production.rb, development.rb
-*.json (repo root)               # bundled campaign/scenario encounter data
-scenarios.json                   # index of campaigns -> per-campaign JSON files
+data/scenarios.json              # index of campaigns -> per-campaign JSON files
+data/campaigns/NN_*.json        # bundled campaign/scenario encounter data
 render-build.sh                  # Render build command
 tmp/
   pdf_work/                      # intermediate + final PDF temp files

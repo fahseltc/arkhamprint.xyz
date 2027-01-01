@@ -7,7 +7,7 @@ class GeneratePdfFromScenarioJob < GeneratePdfBaseJob
     campaign = index.fetch("campaigns", []).find { |entry| entry["file"] == campaign_file }
     raise "Campaign not found" unless campaign
 
-    scenario_json = JSON.parse(File.read(Rails.root.join(campaign_file)))
+    scenario_json = JSON.parse(File.read(ArkhamDbHelper::CAMPAIGNS_DIR.join(campaign_file)))
     missions = scenario_json.fetch("missions", {})
 
     scenario = missions[scenario_title]

@@ -41,7 +41,7 @@ RSpec.describe GeneratePdfFromScenarioJob do
   end
 
   it "marks every linked card in the bundled campaign data with its back_id" do
-    linked = Dir[Rails.root.join("[0-9][0-9]_*.json")].flat_map do |path|
+    linked = Dir[ArkhamDbHelper::CAMPAIGNS_DIR.join("[0-9][0-9]_*.json")].flat_map do |path|
       JSON.parse(File.read(path)).fetch("missions").values.flat_map { |m| m["scenario_cards"] }
     end.select { |c| c["back_id"] }
     expect(linked.size).to be >= 200

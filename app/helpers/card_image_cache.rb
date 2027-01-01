@@ -36,6 +36,7 @@ module CardImageCache
   # and caching it if not already present. Returns nil if the image can't be
   # fetched (same contract as PdfHelper.open_card_image).
   def self.fetch(url)
+    Thread.current[:card_image_cache_error] = nil
     FileUtils.mkdir_p(CACHE_DIR)
     cache_path = path_for(url)
 
@@ -51,6 +52,13 @@ module CardImageCache
     result = download_to_cache(url, cache_path)
     enforce_size_limit_throttled if result
     result
+  end
+
+  # Why the most recent #fetch on this thread returned nil, in plain words for
+  # the end user (shown in the PDF job's "missing cards" warning). nil after a
+  # successful fetch.
+  def self.last_error
+    Thread.current[:card_image_cache_error]
   end
 
   # Deletes least-recently-used files until the cache is at most
@@ -210,7 +218,7 @@ module CardImageCache
   rescue OpenURI::HTTPError => e
     # CDN miss: fall back to the ArkhamDB image for the same card.
     if (fallback = ArkhamDbHelper.arkhamdb_fallback_url(url))
-      Rails.logger.info("CardImageCache: #{url} not on CDN, falling back to #{fallback}")
+      Rails.logger.info("CardImageCache: #{url} not on CDN (#{e.message}), falling back to #{fallback}")
       fb_path = path_for(fallback)
       return cache_hit?(fb_path) ? fb_path.to_s : download_to_cache(fallback, fb_path)
     end
@@ -221,13 +229,17 @@ module CardImageCache
       return download_to_cache(jpg_url, jpg_path)
     end
     Rails.logger.warn("CardImageCache failed to fetch #{url}: #{e.message}")
+    Thread.current[:card_image_cache_error] =
+      e.message.start_with?("404") ? "image not found on the card image servers (HTTP 404)" : "card image server error (HTTP #{e.message})"
     nil
   rescue Errno::ENOSPC
     # Even the overflow disk is full: the card will be missing from the PDF.
     Rails.logger.error("CardImageCache DISK FULL (cache and overflow) writing #{url}")
+    Thread.current[:card_image_cache_error] = "the server ran out of disk space"
     nil
   rescue StandardError => e
-    Rails.logger.warn("CardImageCache error for #{url}: #{e.message}")
+    Rails.logger.warn("CardImageCache error for #{url}: #{e.class}: #{e.message}")
+    Thread.current[:card_image_cache_error] = "the image could not be downloaded (#{e.class})"
     nil
   ensure
     tmp_path.delete if tmp_path.exist? rescue nil

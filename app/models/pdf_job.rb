@@ -3,7 +3,9 @@ require "securerandom"
 require "json"
 
 class PdfJob
-  attr_accessor :id, :status, :file_url, :error_message, :job_jid, :current_progress, :max_progress
+  # warnings: non-fatal problems the user should see with a completed job, as an
+  # array of { "card" =>, "copies" =>, "reason" => } (cards left blank in the PDF).
+  attr_accessor :id, :status, :file_url, :error_message, :job_jid, :current_progress, :max_progress, :warnings
 
 
   def initialize(attributes = {})
@@ -14,6 +16,7 @@ class PdfJob
     @job_jid = attributes[:job_jid]
     @current_progress = attributes[:current_progress] || 0
     @max_progress = attributes[:max_progress] || 0
+    @warnings = attributes[:warnings] || []
   end
 
   def self.create!(attributes = {})
@@ -55,7 +58,8 @@ class PdfJob
     error_message: data["error_message"],
     job_jid: data["job_jid"],
     current_progress: data["current_progress"].to_i,
-    max_progress: data["max_progress"].to_i
+    max_progress: data["max_progress"].to_i,
+    warnings: parse_warnings(data["warnings"])
   )
   end
 
@@ -73,7 +77,8 @@ class PdfJob
       "error_message" => error_message || "",
       "job_jid" => job_jid || "",
       "current_progress" => current_progress || 0,
-      "max_progress" => max_progress || 0
+      "max_progress" => max_progress || 0,
+      "warnings" => (warnings || []).to_json
     }
     case Rails.application.config.save_data_mode
     when :redis
@@ -106,6 +111,16 @@ class PdfJob
   end
 
   private
+
+  # Warnings are stored as a JSON string (Redis hash values must be strings).
+  # Records saved before this field existed have none.
+  def self.parse_warnings(raw)
+    return [] if raw.blank?
+
+    raw.is_a?(Array) ? raw : JSON.parse(raw)
+  rescue JSON::ParserError
+    []
+  end
 
   def self.redis_key(id)
     "pdf_job:#{id}"

@@ -2,7 +2,7 @@
 #
 # Imports scenario card data from ArkhamDB's public API and writes it in the
 # format GeneratePdfFromScenarioJob expects, then registers the campaign in
-# scenarios.json so it shows up in the dropdown.
+# data/scenarios.json so it shows up in the dropdown.
 #
 # The importer supports both the older one-scenario-per-pack release model and
 # newer campaign-expansion packs that contain multiple scenarios. For a pack
@@ -38,7 +38,7 @@
 # }
 
 namespace :arkham do
-  desc "Import a campaign's scenario card data from ArkhamDB into a NN_campaign.json file, and register it in scenarios.json"
+  desc "Import a campaign's scenario card data from ArkhamDB into data/campaigns/NN_campaign.json, and register it in data/scenarios.json"
   task :import_campaign, [ :config_path ] => :environment do |_t, args|
     unless args[:config_path]
       puts "Usage: rake arkham:import_campaign[path/to/campaign_config.json]"
@@ -219,12 +219,12 @@ namespace :arkham do
       "missions" => missions
     }
 
-    output_path = Rails.root.join(output_file)
+    output_path = ArkhamDbHelper::CAMPAIGNS_DIR.join(output_file)
     File.write(output_path, JSON.pretty_generate(campaign_data))
     puts "Wrote #{output_path}"
 
-    # Register (or update) this campaign in scenarios.json
-    index_path = Rails.root.join("scenarios.json")
+    # Register (or update) this campaign in data/scenarios.json
+    index_path = ArkhamDbHelper::SCENARIOS_PATH
     index = JSON.parse(File.read(index_path))
     index["campaigns"] ||= []
     index["campaigns"].reject! { |c| c["file"] == output_file }

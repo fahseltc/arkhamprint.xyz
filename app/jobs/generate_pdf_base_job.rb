@@ -123,11 +123,27 @@ class GeneratePdfBaseJob < ApplicationJob
     @pdf_job.update!(
       status: "completed",
       file_url: file_url,
-      current_progress: @pdf_job.max_progress
+      current_progress: @pdf_job.max_progress,
+      warnings: missing_image_warnings
     )
     file_url
   ensure
     pdf_tmp&.close!
+  end
+
+  # Cards whose image could not be loaded are left blank in the PDF (see
+  # PdfHelper.missing_images). Turns them into user-facing warnings, one per
+  # card, and logs a single summary line.
+  def missing_image_warnings
+    missing = PdfHelper.take_missing_images
+    return [] if missing.empty?
+
+    warnings = missing.group_by { |source, _| File.basename(source.to_s, ".*") }.map do |card, entries|
+      { "card" => card, "copies" => entries.sum { |_, info| info[:count] }, "reason" => entries.first.last[:reason] }
+    end
+    summary = warnings.map { |w| "#{w['card']} x#{w['copies']} (#{w['reason']})" }.join("; ")
+    Rails.logger.warn("PDF job=#{@pdf_job.short_id} completed with #{warnings.size} card(s) missing from the PDF: #{summary}")
+    warnings
   end
 
   def get_cards_hash

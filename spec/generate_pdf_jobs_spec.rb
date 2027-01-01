@@ -120,7 +120,7 @@ RSpec.describe "GeneratePdfFrom* jobs" do
         "campaigns" => [ { "file" => "03_night.json", "name" => "Night of the Zealot" } ]
       )
       allow(File).to receive(:read).and_call_original
-      allow(File).to receive(:read).with(Rails.root.join("03_night.json")).and_return(
+      allow(File).to receive(:read).with(ArkhamDbHelper::CAMPAIGNS_DIR.join("03_night.json")).and_return(
         { "missions" => { "The Gathering" => { "scenario_cards" => scenario_cards } } }.to_json
       )
       allow(CardBackHelper).to receive(:path_for).and_return("mythos.jpg")

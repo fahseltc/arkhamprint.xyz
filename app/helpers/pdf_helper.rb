@@ -213,8 +213,18 @@ module PdfHelper
     key = [ source, bleed ]
     return cache[key] if cache&.key?(key)
 
+    # A source that already failed this run stays blank: count the extra copy
+    # instead of re-downloading it for every copy.
+    if (known = missing_images&.[](source))
+      known[:count] += 1
+      return nil
+    end
+
     img = open_card_image(source)
-    return nil unless img
+    unless img
+      record_missing_image(source)
+      return nil
+    end
 
     begin
       img.rotate(90) if img.width > img.height
@@ -254,6 +264,7 @@ module PdfHelper
     FileUtils.mkdir_p(PDF_TMP_DIR)
     Thread.current[:pdf_processed_image_cache] = {}
     Thread.current[:pdf_processed_image_files] = []
+    Thread.current[:pdf_missing_images] = {}
     yield
   ensure
     (Thread.current[:pdf_processed_image_files] || []).each do |f|
@@ -328,11 +339,15 @@ module PdfHelper
   end
 
   def self.open_card_image(source)
+    Thread.current[:pdf_open_error] = nil
     # Resolve remote URLs through the local disk cache to avoid redundant HTTP
     # fetches for the same card across jobs. Local asset paths (card backs) are
     # passed through unchanged — CardImageCache only handles http(s) URLs.
     resolved = source.start_with?("http") ? CardImageCache.fetch(source) : source
-    return nil unless resolved
+    unless resolved
+      Thread.current[:pdf_open_error] = CardImageCache.last_error
+      return nil
+    end
 
     begin
       # MiniMagick copies the file into its own tempfile, so an overflow copy
@@ -342,8 +357,32 @@ module PdfHelper
       CardImageCache.discard_overflow(resolved)
     end
   rescue StandardError => e
+    Thread.current[:pdf_open_error] = "the image file could not be read (#{e.class})"
     Rails.logger.warn("Failed to open #{source}: #{e.message}")
     nil
+  end
+
+  # Card images that could not be loaded during the most recent generate /
+  # generate_with_backs run on this thread: { source => { reason:, count: } },
+  # where count is how many slots were left blank. Reset at the start of every
+  # run (with_processed_image_cache) and kept afterwards so the job can report
+  # it; take_missing_images hands it over and clears it.
+  def self.missing_images
+    Thread.current[:pdf_missing_images]
+  end
+
+  def self.take_missing_images
+    taken = Thread.current[:pdf_missing_images] || {}
+    Thread.current[:pdf_missing_images] = nil
+    taken
+  end
+
+  def self.record_missing_image(source)
+    return unless missing_images
+
+    reason = Thread.current[:pdf_open_error].presence || "the image could not be loaded"
+    missing_images[source] = { reason: reason, count: 1 }
+    Rails.logger.warn("Card image missing from PDF source=#{source} reason=#{reason}")
   end
 
   # ---------------------------------------------------------------------------

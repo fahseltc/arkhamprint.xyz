@@ -27,6 +27,7 @@ class PdfJobsController < ApplicationController
       status: pdf_job.status,
       file_url: pdf_job.file_url,
       error_message: pdf_job.error_message,
+      warnings: pdf_job.warnings,
       current_progress: pdf_job.current_progress || 0,
       max_progress: pdf_job.max_progress || 0
     }
